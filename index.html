@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aosta India Pvt Ltd — Player of the Match: Vishnuvarthan G</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg1:#000;
+  --bg2:#07182a;
+  --bg3:#3b3f42;
+  --accent:#A8D0FF;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif;background: linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--white);}
+
+/* STAGE & CARD */
+.stage{
+  position:relative;width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.card{
+  width:min(980px,90%);
+  max-width:95%;
+  padding:48px;
+  text-align:center;
+  position:relative;
+  z-index:10;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  opacity:0;
+  transform: translateY(50px) scale(0.9);
+  transition: all 1.5s ease;
+}
+.card:hover{transform:scale(1.03);box-shadow:0 25px 60px rgba(0,0,0,0.7);}
+h1{font-size:40px;letter-spacing:2px;margin-bottom:8px;color:var(--white);}
+h2{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin-bottom:14px;color:var(--accent);}
+.subtitle{font-size:16px;color:var(--white);opacity:0.95;margin-bottom:18px;transition:all 1.5s ease;}
+.quote{font-family:'Playfair Display',serif;font-style:italic;color:var(--accent);font-size:18px;margin-top:18px;opacity:0;transition:all 1s ease;}
+.btn{display:inline-block;margin-top:28px;padding:12px 22px;font-weight:700;border-radius:10px;cursor:pointer;text-decoration:none;color:var(--bg1);background: linear-gradient(90deg, var(--accent), #d7e9ff);box-shadow: 0 8px 20px rgba(10,20,40,0.35);transition: transform .35s, background .35s, box-shadow .35s;}
+.btn:hover{transform:scale(1.05);background: linear-gradient(90deg, #d7e9ff, var(--accent));box-shadow:0 12px 25px rgba(10,20,40,0.5);}
+.smallnote{margin-top:14px;font-size:13px;color:rgba(255,255,255,0.7);}
+.card-logo{width:120px;margin:20px auto;display:block;opacity:0;transition:all 1.5s ease;}
+
+/* SHARE BUTTONS */
+.share{margin-top:20px;display:flex;justify-content:center;gap:20px;opacity:0;transition:all 1.5s ease;}
+.share a{color:var(--white);text-decoration:none;font-weight:600;display:flex;align-items:center;gap:6px;transition: transform .35s;}
+.share a:hover{transform:scale(1.1);}
+.share img{width:24px;height:24px;}
+
+/* CINEMATIC INTRO */
+.intro{
+  position:fixed;left:0;top:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  background:linear-gradient(180deg, rgba(0,0,0,0.95), rgba(7,24,42,0.95));
+  flex-direction:column;padding:20px;text-align:center;
+  overflow:hidden;
+}
+.intro img{width:120px;margin-bottom:20px;opacity:0;transition:all 2s ease;max-width:50%;}
+.intro .title{font-family:'Poppins',sans-serif;font-size:36px;color:var(--accent);letter-spacing:2px;margin-bottom:12px;opacity:0;transition:all 2s ease;word-wrap:break-word;}
+.intro .sub{font-family:'Playfair Display',serif;color:var(--white);opacity:0;font-size:20px;transition:all 2s ease;word-wrap:break-word;}
+
+/* ANIMATIONS */
+.letter{display:inline-block;opacity:0;transform:translateY(20px);}
+@keyframes letterFade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* PARTICLES */
+#space{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;overflow:hidden;}
+.star{position:absolute;width:2px;height:2px;background:var(--accent);border-radius:50%;animation: twinkle 2.5s infinite alternate;}
+@keyframes twinkle{from{opacity:0.3;transform:scale(0.6);}to{opacity:1;transform:scale(1.2);}}
+
+/* SHOOTING STARS */
+.shooting{position:absolute;height:2px;background:linear-gradient(90deg, var(--accent), transparent);opacity:0.9;}
+@keyframes shootRight{0%{transform:translateX(-20%) translateY(0) rotate(-20deg);opacity:0;}20%{opacity:1;}100%{transform:translateX(150vw) translateY(-80vh) rotate(-20deg);opacity:0;}}
+@keyframes shootLeft{0%{transform:translateX(120vw) translateY(0) rotate(20deg);opacity:0;}20%{opacity:1;}100%{transform:translateX(-50vw) translateY(-80vh) rotate(20deg);opacity:0;}}
+
+/* CURSOR SPARKS */
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--accent);pointer-events:none;opacity:0.9;transform:scale(1);animation: sparkFade 1.2s forwards;}
+@keyframes sparkFade{to{opacity:0;transform:scale(0.2) translateY(-10px);}}
+
+@media(max-width:600px){h1{font-size:28px}h2{font-size:18px}.subtitle{font-size:14px}.quote{font-size:16px}.card{padding:28px}.intro img{width:80px}.intro .title{font-size:24px}.intro .sub{font-size:16px}}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <img src="logo.png" alt="Aosta Logo" id="introLogo">
+  <div class="title" id="introTitle">AOSTA INDIA PRIVATE LIMITED</div>
+  <div class="sub" id="introSub">Celebrating Excellence — Internal Cricket Tournament 2025</div>
+</div>
+
+<!-- MAIN STAGE -->
+<div class="stage">
+  <div id="space"></div>
+  <div class="card" id="awardCard">
+    <img src="logo.png" alt="Aosta Logo" class="card-logo" id="cardLogo">
+    <h1 id="awardTitle">🏆 Player of the Match</h1>
+    <h2 id="awardPlayer"></h2>
+    <div class="subtitle" id="awardSubtitle">In recognition of your outstanding performance and unwavering spirit on the field.</div>
+    <div class="quote" id="awardQuote">“Great players inspire their team.<br>True champions inspire the game.”</div>
+    <a class="btn" href="certificate.png" target="_blank" rel="noopener">📜 Download Certificate</a>
+    <div class="smallnote">Awarded by Aosta India Private Limited — Internal Cricket Tournament 2025</div>
+    <div class="share" id="socialShare">
+      Share:
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=YOUR_URL" target="_blank"><img src="linkedin.png" alt="LinkedIn">LinkedIn</a>
+      <a href="https://wa.me/?text=YOUR_URL" target="_blank"><img src="whatsapp.png" alt="WhatsApp">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+const introLogo=document.getElementById('introLogo');
+const introTitle=document.getElementById('introTitle');
+const introSub=document.getElementById('introSub');
+const card=document.getElementById('awardCard');
+const cardLogo=document.getElementById('cardLogo');
+const socialShare=document.getElementById('socialShare');
+const awardPlayer=document.getElementById('awardPlayer');
+const awardQuote=document.getElementById('awardQuote');
+
+// INTRO FADE SEQUENCE
+setTimeout(()=>introLogo.style.opacity=1,400);
+setTimeout(()=>introTitle.style.opacity=1,1200);
+setTimeout(()=>introSub.style.opacity=1,2000);
+
+// REMOVE INTRO & SHOW CARD
+setTimeout(()=>{
+  document.getElementById('intro').style.display="none";
+  card.style.opacity=1;
+  card.style.transform="translateY(0) scale(1)";
+  cardLogo.style.opacity=1;
+
+  // Show the quote immediately
+  awardQuote.style.opacity = 1;
+  awardQuote.style.transform = "translateY(0)";
+
+  animatePlayerAndConfetti("Vishnuvarthan G — Aosta Kings");
+},3000);
+
+// PLAYER NAME ANIMATION
+function animatePlayerAndConfetti(name){
+  awardPlayer.innerHTML="";
+  let delay=0;
+  for(let c of name){
+    const span=document.createElement('span');
+    span.className="letter";
+    span.textContent=c;
+    span.style.animation=`letterFade 0.08s forwards`;
+    span.style.animationDelay=delay+"s";
+    awardPlayer.appendChild(span);
+    delay+=0.08;
+  }
+  // Trigger confetti after name animation finishes
+  setTimeout(()=>{
+    socialShare.style.opacity=1;
+    confettiLeftRight();
+  },delay*1000);
+}
+
+// STARS BACKGROUND
+const space=document.getElementById('space');
+for(let i=0;i<200;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDuration=(2+Math.random()*3)+'s';space.appendChild(s);}
+
+// SHOOTING STARS
+setInterval(()=>{const sh=document.createElement('div');sh.className='shooting';sh.style.top=Math.random()*80+'%';sh.style.left='-10%';sh.style.width=(80+Math.random()*120)+'px';sh.style.animation='shootRight 2.5s linear forwards';space.appendChild(sh);setTimeout(()=>sh.remove(),2600);},1800);
+setInterval(()=>{const sh=document.createElement('div');sh.className='shooting';sh.style.top=Math.random()*80+'%';sh.style.left='110%';sh.style.width=(80+Math.random()*120)+'px';sh.style.animation='shootLeft 2.5s linear forwards';space.appendChild(sh);setTimeout(()=>sh.remove(),2600);},2200);
+
+// CURSOR SPARKS
+document.addEventListener('mousemove',e=>{const sp=document.createElement('div');sp.className='spark';sp.style.left=e.pageX+'px';sp.style.top=e.pageY+'px';document.body.appendChild(sp);setTimeout(()=>sp.remove(),1200);});
+
+// CONFETTI LEFT & RIGHT FROM CARD
+function confettiLeftRight(){
+  const rect=card.getBoundingClientRect();
+  confetti({particleCount:150,angle:60,spread:55,startVelocity:45,origin:{x:0,y:(rect.top+rect.height/2)/window.innerHeight}});
+  confetti({particleCount:150,angle:120,spread:55,startVelocity:45,origin:{x:1,y:(rect.top+rect.height/2)/window.innerHeight}});
+}
+
+// CONFETTI ON ANY CLICK
+document.addEventListener('click', e=>{confettiLeftRight();});
+</script>
+</body>
+</html>
